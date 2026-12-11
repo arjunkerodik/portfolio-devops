@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  Arjun Kerodi — Personal Portfolio
+  Course : Serverless Computing and Cloud Functions (UE24CS3504)
+  Hosting: Amazon S3 Static Website Hosting (100% static: HTML/CSS/JS)
+  Note   : Every asset path is RELATIVE so the site works unchanged
+           at the S3 website endpoint.
+  =====================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ---------- Basic meta ---------- -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun Kerodi | AI/ML & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Arjun Kerodi, B.Tech Computer Science student at GM University focused on AI/ML, full-stack development and cloud." />
+  <meta name="author" content="Arjun Kerodi" />
+  <meta name="theme-color" content="#0b0f1a" />
+
+  <!-- ---------- Open Graph (link previews on LinkedIn/WhatsApp etc.) ---------- -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arjun Kerodi | AI/ML & Full-Stack Developer" />
+  <meta property="og:description" content="Computer Science student building AI-powered and full-stack products. Projects, skills, certifications and contact." />
+  <meta property="og:image" content="assets/profile.jpg" />
+
+  <!-- ---------- Favicon ---------- -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- ---------- Fonts: Poppins (headings) + Inter (body) ---------- -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ---------- Font Awesome icons (CDN) ---------- -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- ---------- Site stylesheet (relative path) ---------- -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Runs before paint: marks JS as available (enables scroll-reveal)
+       and restores the saved theme so the page doesn't flash. -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.setAttribute("data-theme", saved);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+  <!-- Skip link: lets keyboard users jump past the navbar -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =================================================================
+       HEADER / STICKY NAVBAR
+       ================================================================= -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary">
+      <a href="#home" class="brand" aria-label="Arjun Kerodi, back to home">
+        <span class="brand-mark">AK</span><span class="brand-name">Arjun Kerodi</span>
+      </a>
+
+      <!-- Hamburger button (visible on mobile only) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav links: each href matches a section id below -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <!-- Dark / light mode toggle (handled in script.js) -->
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =================================================================
+         1. HOME / HERO
+         ================================================================= -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="hero-name">Arjun Kerodi</h1>
+          <p class="hero-tagline">Computer Science Student | AI/ML &amp; Full-Stack Developer</p>
+
+          <!-- Typing animation: script.js cycles through the roles -->
+          <p class="typing-line" aria-live="polite">
+            I'm an <span class="typed" id="typed">AI/ML Engineer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-intro">
+            I build AI-powered products that solve real problems, from farmer tools to health tech.<br class="br-wide" />
+            Currently studying B.Tech CSE at GM University and shipping projects in the cloud.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-code" aria-hidden="true"></i> View Projects</a>
+            <a href="assets/resume.pdf" class="btn btn-outline" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download Resume</a>
+            <a href="#contact" class="btn btn-ghost"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contact Me</a>
+          </div>
+
+          <ul class="hero-social" aria-label="Social profiles">
+            <li><a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/arjun-kerodi-08588830a" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+            <li><a href="mailto:arjunkerodi06@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+
+        <!-- Hero portrait: arch-shaped photo inside a rotating gradient
+             ring, with floating skill badges around it (pure CSS). -->
+        <div class="hero-visual">
+          <div class="portrait">
+            <span class="portrait-ring" aria-hidden="true"></span>
+            <span class="portrait-glow" aria-hidden="true"></span>
+            <div class="portrait-frame">
+              <img src="assets/profile.jpg" alt="Portrait of Arjun Kerodi" width="1085" height="1446" />
+            </div>
+
+            <!-- Floating badges (decorative, the same info is in the text) -->
+            <span class="float-badge fb-1" aria-hidden="true"><i class="fa-solid fa-brain"></i> AI/ML</span>
+            <span class="float-badge fb-2" aria-hidden="true"><i class="fa-brands fa-aws"></i> AWS Cloud</span>
+            <span class="float-badge fb-3" aria-hidden="true"><i class="fa-solid fa-code"></i> Full-Stack</span>
+            <span class="status-pill" aria-hidden="true"><span class="status-dot"></span> Open to internships</span>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- =================================================================
+         2. ABOUT ME
+         ================================================================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">01</p>
+          <h2 class="section-title">About Me</h2>
+        </header>
+
+        <div class="about-grid">
+          <!-- Profile photo: replace assets/profile.jpg with a real photo.
+               If the file is missing, script.js shows initials instead. -->
+          <figure class="about-photo reveal">
+            <img src="assets/profile.jpg" alt="Portrait of Arjun Kerodi" width="320" height="320" id="profileImg" />
+            <figcaption class="photo-fallback" aria-hidden="true">AK</figcaption>
+          </figure>
+
+          <div class="about-text reveal">
+            <p>
+              I'm a <strong>B.Tech Computer Science &amp; Engineering</strong> student at
+              <strong>GM University, Davanagere</strong> (batch of 2024), focused on
+              <strong>Artificial Intelligence / Machine Learning</strong> and
+              <strong>full-stack web development</strong>.
+            </p>
+            <p>
+              My coursework spans software engineering, automata theory and applied AI systems,
+              and I enjoy turning that theory into working products, usually at hackathons with a
+              tight deadline. Lately I've been deploying on AWS (EC2 and S3), which is how this
+              very site is hosted.
+            </p>
+            <p>
+              Outside code, I'm into <strong>dancing</strong> and <strong>public speaking</strong>.
+              Both taught me to perform under pressure and explain ideas clearly.
+            </p>
+
+            <ul class="about-facts">
+              <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>B.Tech CSE, GM University</span></li>
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Davanagere, Karnataka</span></li>
+              <li><i class="fa-solid fa-brain" aria-hidden="true"></i><span>AI/ML · Full-Stack · Cloud</span></li>
+              <li><i class="fa-solid fa-music" aria-hidden="true"></i><span>Dancing · Public speaking</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. EDUCATION (vertical timeline)
+         ================================================================= -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">02</p>
+          <h2 class="section-title">Education</h2>
+        </header>
+
+        <ol class="timeline">
+          <!-- B.Tech -->
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="card">
+              <p class="meta">2024 – Present</p>
+              <h3>B.Tech in Computer Science &amp; Engineering</h3>
+              <p class="sub">GM University, Davanagere</p>
+              <!-- Semester-wise CGPA as small stat tiles -->
+              <ul class="cgpa-grid" aria-label="Semester-wise CGPA">
+                <li><span class="cgpa-val">8.59</span><span class="cgpa-lbl">Sem 1</span></li>
+                <li><span class="cgpa-val">7.60</span><span class="cgpa-lbl">Sem 2</span></li>
+                <li><span class="cgpa-val">7.59</span><span class="cgpa-lbl">Sem 3</span></li>
+                <li><span class="cgpa-val">7.88</span><span class="cgpa-lbl">Sem 4</span></li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- 12th / PUC — TODO: fill in real details -->
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="card">
+              <p class="meta">[Year]</p>
+              <h3>Pre-University (12th / PUC)</h3>
+              <p class="sub">[Institution name, City]</p>
+              <p>Percentage: <strong>[XX%]</strong></p>
+            </article>
+          </li>
+
+          <!-- 10th — TODO: fill in real details -->
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="card">
+              <p class="meta">[Year]</p>
+              <h3>Secondary School (10th)</h3>
+              <p class="sub">[School name, City]</p>
+              <p>Percentage: <strong>[XX%]</strong></p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. TECHNICAL SKILLS (grouped cards with chips)
+         ================================================================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">03</p>
+          <h2 class="section-title">Technical Skills</h2>
+        </header>
+
+        <div class="grid grid-3">
+          <article class="card skill-card reveal">
+            <h3><i class="fa-solid fa-terminal" aria-hidden="true"></i> Languages</h3>
+            <ul class="chips">
+              <li>Python</li><li>Java</li><li>C</li><li>JavaScript</li><li>SQL</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3><i class="fa-solid fa-globe" aria-hidden="true"></i> Web Development</h3>
+            <ul class="chips">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li><li>Node.js</li>
+            </ul>
+          </article>
+
+          <!-- AI/ML: edit this list to match the libraries you actually use -->
+          <article class="card skill-card reveal">
+            <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> AI / ML</h3>
+            <ul class="chips">
+              <li>NumPy</li><li>Pandas</li><li>scikit-learn</li><li>TensorFlow</li><li>OpenCV</li><li>LLM APIs</li><li>Prompt Engineering</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3><i class="fa-brands fa-aws" aria-hidden="true"></i> Cloud</h3>
+            <ul class="chips">
+              <li>AWS EC2</li><li>AWS S3</li><li>S3 Static Hosting</li><li>Vercel</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
+            <ul class="chips">
+              <li>Git</li><li>GitHub</li><li>VS Code</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3><i class="fa-solid fa-comments" aria-hidden="true"></i> Soft Skills</h3>
+            <ul class="chips">
+              <li>Public Speaking</li><li>Teamwork</li><li>Hackathon Pitching</li><li>Problem Solving</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. PROJECTS
+         ================================================================= -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">04</p>
+          <h2 class="section-title">Projects</h2>
+        </header>
+
+        <div class="grid grid-3">
+          <!-- Project: KrishiMitra AI -->
+          <article class="card project-card reveal">
+            <div class="project-icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
+            <h3>KrishiMitra AI</h3>
+            <p>
+              An agricultural digital-twin app that gives farmers one place for AI crop advice,
+              live mandi rates, a leaf-disease scanner and matching government schemes.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>React</li><li>AI/ML</li><li>Computer Vision</li><li>Vercel</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" class="btn btn-sm btn-outline" aria-label="KrishiMitra AI source on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              <a href="https://krishimitraai-two.vercel.app" target="_blank" rel="noopener" class="btn btn-sm btn-primary" aria-label="KrishiMitra AI live demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
+            </div>
+          </article>
+
+          <!-- Project: JARVIS -->
+          <article class="card project-card reveal">
+            <div class="project-icon" aria-hidden="true"><i class="fa-solid fa-microphone-lines"></i></div>
+            <h3>JARVIS Voice Assistant</h3>
+            <p>
+              A voice-controlled AI assistant inspired by JARVIS. It listens for commands,
+              answers questions and automates everyday tasks like web search and opening apps.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Python</li><li>Speech Recognition</li><li>Text-to-Speech</li><li>LLM API</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" class="btn btn-sm btn-outline" aria-label="JARVIS Voice Assistant source on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+            </div>
+          </article>
+
+          <!-- Project: OneStep Resume AI -->
+          <article class="card project-card reveal">
+            <div class="project-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+            <h3>OneStep Resume AI</h3>
+            <p>
+              An AI career platform that scores resumes against ATS filters, suggests targeted
+              improvements and helps students build job-ready resumes in one step.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>JavaScript</li><li>Node.js</li><li>NLP</li><li>LLM API</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" class="btn btn-sm btn-outline" aria-label="OneStep Resume AI source on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+            </div>
+          </article>
+
+          <!-- Project: PCOS Detection -->
+          <article class="card project-card reveal">
+            <div class="project-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3>PCOS Detection App <span class="badge">SIH 2026</span></h3>
+            <p>
+              A MedTech/HealthTech submission for Smart India Hackathon 2026 that analyses
+              ultrasound scans and X-rays to flag PCOS, with a chatbot to guide patients.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Python</li><li>Deep Learning</li><li>Image Analysis</li><li>Chatbot</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" class="btn btn-sm btn-outline" aria-label="PCOS Detection App source on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+            </div>
+          </article>
+
+          <!-- Project: Cybersecurity -->
+          <article class="card project-card reveal">
+            <div class="project-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>AI Cybersecurity &amp; Threat Detection <span class="badge">Hack4Hire</span></h3>
+            <p>
+              Built at Hack4Hire, MIT Mysore: an ML-driven system that watches network and log
+              activity, detects anomalies and raises alerts on likely threats in real time.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Python</li><li>Machine Learning</li><li>Anomaly Detection</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" class="btn btn-sm btn-outline" aria-label="Cybersecurity project source on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+            </div>
+          </article>
+
+          <!-- Project: This portfolio (relevant to the S3 assignment) -->
+          <article class="card project-card reveal">
+            <div class="project-icon" aria-hidden="true"><i class="fa-brands fa-aws"></i></div>
+            <h3>Serverless Portfolio on S3</h3>
+            <p>
+              This website: a fully static, responsive portfolio deployed with Amazon S3 Static
+              Website Hosting, with no servers to manage and a public-read bucket policy.
+            </p>
+            <ul class="tags" aria-label="Tech stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>AWS S3</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" class="btn btn-sm btn-outline" aria-label="Portfolio source on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. CERTIFICATIONS
+         ================================================================= -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">05</p>
+          <h2 class="section-title">Certifications</h2>
+        </header>
+
+        <div class="grid grid-2">
+          <article class="card cert-card reveal">
+            <div class="cert-icon" aria-hidden="true"><i class="fa-brands fa-aws"></i></div>
+            <div>
+              <h3>AWS Cloud (EC2 &amp; S3)</h3>
+              <p class="sub">Serverless Computing course · GM University</p>
+              <p class="meta">2026</p>
+            </div>
+          </article>
+
+          <!-- TODO: replace the placeholders below with real certificates -->
+          <article class="card cert-card reveal">
+            <div class="cert-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <h3>[Certification name]</h3>
+              <p class="sub">[Issuer]</p>
+              <p class="meta">[Year]</p>
+            </div>
+          </article>
+
+          <article class="card cert-card reveal">
+            <div class="cert-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <h3>[Certification name]</h3>
+              <p class="sub">[Issuer]</p>
+              <p class="meta">[Year]</p>
+            </div>
+          </article>
+
+          <article class="card cert-card reveal">
+            <div class="cert-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <h3>[Certification name]</h3>
+              <p class="sub">[Issuer]</p>
+              <p class="meta">[Year]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. ACHIEVEMENTS
+         ================================================================= -->
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">06</p>
+          <h2 class="section-title">Achievements</h2>
+        </header>
+
+        <div class="grid grid-2">
+          <article class="card achv-card reveal">
+            <i class="fa-solid fa-trophy achv-icon" aria-hidden="true"></i>
+            <h3>Smart India Hackathon 2026</h3>
+            <p>Participated with a PCOS detection app (scan analysis + chatbot) in the MedTech/HealthTech theme.</p>
+          </article>
+
+          <article class="card achv-card reveal">
+            <i class="fa-solid fa-laptop-code achv-icon" aria-hidden="true"></i>
+            <h3>Hack4Hire, MIT Mysore</h3>
+            <p>Built an AI-powered cybersecurity and threat-detection system during the hackathon.</p>
+          </article>
+
+          <!-- TODO: replace with real awards / rankings / CTFs -->
+          <article class="card achv-card reveal">
+            <i class="fa-solid fa-medal achv-icon" aria-hidden="true"></i>
+            <h3>[Award / Ranking / CTF]</h3>
+            <p>[One line on what you achieved, e.g. rank, event name and year.]</p>
+          </article>
+
+          <!-- TODO: replace with real public speaking / dance achievements -->
+          <article class="card achv-card reveal">
+            <i class="fa-solid fa-microphone achv-icon" aria-hidden="true"></i>
+            <h3>[Public Speaking / Dance]</h3>
+            <p>[One line on a speech, debate, performance or competition you took part in.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. CONTACT (mailto form, no backend needed)
+         ================================================================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">07</p>
+          <h2 class="section-title">Contact</h2>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p class="contact-lead">Open to internships, hackathon teams and collaborations. Reach out on any channel below.</p>
+            <ul class="contact-list">
+              <li><a href="mailto:arjunkerodi06@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>arjunkerodi06@gmail.com</span></a></li>
+              <li><a href="tel:+916363926049"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+91 63639 26049</span></a></li>
+              <li><a href="https://github.com/arjunkerodik" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span>github.com/arjunkerodik</span></a></li>
+              <li><a href="https://www.linkedin.com/in/arjun-kerodi-08588830a" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>linkedin.com/in/arjun-kerodi</span></a></li>
+            </ul>
+          </div>
+
+          <!-- The form opens the visitor's email app via mailto:
+               script.js builds the subject/body from the fields. -->
+          <form class="card contact-form reveal" id="contactForm" action="mailto:arjunkerodi06@gmail.com" method="post" enctype="text/plain" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="brand"><span class="brand-mark">AK</span><span class="brand-name">Arjun Kerodi</span></a>
+        <p class="footer-note"><i class="fa-brands fa-aws" aria-hidden="true"></i> Hosted on Amazon S3</p>
+      </div>
+
+      <nav aria-label="Footer quick links">
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <ul class="footer-social" aria-label="Social profiles">
+        <li><a href="https://github.com/arjunkerodik" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/arjun-kerodi-08588830a" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:arjunkerodi06@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="year">2026</span> Arjun Kerodi. All rights reserved.</p>
+  </footer>
+
+  <!-- Back-to-top button (shown after scrolling, see script.js) -->
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+
+  <!-- Site script (relative path, loaded last so the DOM exists) -->
+  <script src="script.js"></script>
+</body>
+</html>
